@@ -96,7 +96,6 @@ STEP_OUTPUT_RE = re.compile(r"^([A-Za-z0-9_.-]+?)\.output$")
 
 SEED = {
     "agents": {
-        "chief-of-staff": (["official", "personal", "productivity", "team"], 0.01, 0.10),
         "aws-ops-analyst": (["official", "ops", "aws", "incidents"], 0.02, 0.40),
         "pr-reviewer": (["official", "engineering", "code-review", "github"], 0.02, 0.40),
         "backup-keeper": (["official", "free", "personal", "backup", "aws"], 0.01, 0.05),
