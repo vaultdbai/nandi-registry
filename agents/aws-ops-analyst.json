@@ -4,9 +4,9 @@
   "description": "Investigates failed Batch jobs, CloudWatch alarms, ECS services and EC2 instances from logs and metrics, finds the cause with evidence, and proposes a fix that waits for your approval.",
   "publisher": "vaultdbai",
   "repo": "github.com/vaultdbai/nandi-dev-pack",
-  "latest_version": "0.5.1",
-  "ref": "v0.5.1",
-  "min_nandi_version": "0.1.0",
+  "latest_version": "0.6.0",
+  "ref": "v0.6.0",
+  "min_nandi_version": "0.3.0",
   "path": "agents/aws-ops-analyst",
   "tags": [
     "official",
@@ -33,6 +33,6 @@
   },
   "icon_url": "https://raw.githubusercontent.com/vaultdbai/nandi-dev-pack/HEAD/icon.svg",
   "readme_url": "https://raw.githubusercontent.com/vaultdbai/nandi-dev-pack/HEAD/agents/aws-ops-analyst/README.md",
-  "commit": "b4b17909592052a809a6a4f29911736929a33cd2",
-  "signature": "ed25519:/QkzdLbbWz714FQCzVdimtvGo/4yFSknHNNPrtNSuQlMozzNm2UbIbxZZC63ICxrGdbTQD5fst3ySuY8R/e2Bg=="
+  "commit": "4e5ec415c89bbd245e8f94d9bff567f18be7b232",
+  "signature": "ed25519:0GKjS4873W1W34T4BOd/EdWylUgcxXdYYVnKbG3Gatx8s32Y+r9UoutxCYW15uN7BKeBFV+FCLVHjwkR0ZstAQ=="
 }

@@ -8,7 +8,7 @@ Inside the Nandi workspace, the workspace `AGENTS.md` adds the general standards
 
 ## Core Rules (CRITICAL)
 
-- **The entry rules the app enforces** are in "Rules the app enforces" in `README.md`: IDs, relative `path` with no `..`, `ref`, `https://` URLs, and `capabilities` that match the agent's `skill.md` exactly. Follow them, or the app skips the entry.
+- **The entry rules the app enforces** are in "Rules the app enforces" in `README.md`: IDs, relative `path` with no `..`, `ref`, `https://` URLs, and `capabilities` that match the agent's `agent.md` exactly. Follow them, or the app skips the entry.
 - **Review every entry** against the checklist in "Submitting an agent or pack" or "Submitting a connector" in `README.md`.
 - **Keep `index.json` in step** with `agents/`, `packs/` and `connectors/`. Pin each pack by its `ref` (normally `v<latest_version>`).
 - **Sign the pack and every agent entry.** An unsigned agent entry fails the app's starter pack install.

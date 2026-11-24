@@ -205,7 +205,7 @@ def _scalar(v: str):
 
 
 def minimal_yaml(text: str, where: str):
-    """Just enough YAML for skill.md frontmatter and pack manifests:
+    """Just enough YAML for agent.md frontmatter and pack manifests:
     `key: scalar`, `key: [a, b]`, and one `network: {allow: [{host: ...}]}` block."""
     out: dict = {}
     current = None
@@ -241,19 +241,19 @@ def load_agent(pack: str, folder: Path) -> dict | None:
     where = f"{pack}/agents/{agent_id}"
     if not ID_RE.match(agent_id):
         err(f"{where}: invalid agent ID")
-    skill = folder / "skill.md"
+    skill = folder / "agent.md"
     if not skill.is_file():
-        err(f"{where}: skill.md missing")
+        err(f"{where}: agent.md missing")
         return None
     for extra in ("instructions.md", "README.md"):
         if not (folder / extra).is_file():
             err(f"{where}: {extra} missing")
-    parts = split_frontmatter(skill.read_text(encoding="utf-8"), f"{where}/skill.md")
+    parts = split_frontmatter(skill.read_text(encoding="utf-8"), f"{where}/agent.md")
     if not parts:
         return None
-    fm = parse_yaml(parts[0], f"{where}/skill.md")
+    fm = parse_yaml(parts[0], f"{where}/agent.md")
     if not isinstance(fm, dict):
-        err(f"{where}/skill.md: frontmatter is not a mapping")
+        err(f"{where}/agent.md: frontmatter is not a mapping")
         return None
     body = parts[1]
 

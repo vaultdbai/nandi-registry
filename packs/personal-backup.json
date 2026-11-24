@@ -4,9 +4,9 @@
   "description": "Backs up the folders you choose to your own Amazon S3 bucket on Glacier Deep Archive, as they change and every night. Backup Keeper sets up the AWS side with you.",
   "publisher": "vaultdbai",
   "repo": "github.com/vaultdbai/nandi-personal-backup",
-  "latest_version": "0.1.1",
-  "ref": "v0.1.1",
-  "min_nandi_version": "0.1.0",
+  "latest_version": "0.2.0",
+  "ref": "v0.2.0",
+  "min_nandi_version": "0.3.0",
   "tags": [
     "official",
     "free",
@@ -40,6 +40,6 @@
   },
   "icon_url": "https://raw.githubusercontent.com/vaultdbai/nandi-personal-backup/HEAD/icon.svg",
   "readme_url": "https://raw.githubusercontent.com/vaultdbai/nandi-personal-backup/HEAD/README.md",
-  "commit": "36dfcaffd660d93f8a61e5f4cae652e57c474610",
-  "signature": "ed25519:LXTZHlQmpOplvhdYbNGOzNXcBrVR2N9nc7Jz4qyXKH9NmKD/TvvcwOOs4CrFfZpb2o2xwWMzv19Gtc4HjNoqAA=="
+  "commit": "f305f5808422fdba07b29804a2adf8bed5cfdd21",
+  "signature": "ed25519:LEGAuiTV4e1B+99CdODlxMz2qmNgZu6ouctKN62A0jWW8LMs5bJxuvtLHh4VB9l1/jqg8AlqNsuYtLHBj98gBg=="
 }

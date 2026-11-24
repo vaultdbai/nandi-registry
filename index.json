@@ -7,9 +7,9 @@
       "description": "Reviews a GitHub pull request, private repositories included, against your own rules and the repo's guidelines, then posts the review on the PR once you approve the exact comments.",
       "publisher": "vaultdbai",
       "repo": "github.com/vaultdbai/nandi-dev-pack",
-      "latest_version": "0.5.1",
-      "ref": "v0.5.1",
-      "min_nandi_version": "0.1.0",
+      "latest_version": "0.6.0",
+      "ref": "v0.6.0",
+      "min_nandi_version": "0.3.0",
       "path": "agents/pr-reviewer",
       "tags": [
         "official",
@@ -34,8 +34,8 @@
         "min": 0.02,
         "max": 0.4
       },
-      "commit": "b4b17909592052a809a6a4f29911736929a33cd2",
-      "signature": "ed25519:OpV7nr0JpA7DAonGowu0SP7kqijnS6AkAd247WcXMdBadO6bFoMGWH85wfDGtaUBpyn8jPkFuI2dCae9RAyyDw=="
+      "commit": "4e5ec415c89bbd245e8f94d9bff567f18be7b232",
+      "signature": "ed25519:PYDNcomQtLs+abfubmlAw4duu1ALVAjgjOznCgrn17/7nXbBQgf3h+8iC9TM4WoxwG3KXTgCY2qSKWxM3dpOCw=="
     },
     {
       "id": "aws-ops-analyst",
@@ -43,9 +43,9 @@
       "description": "Investigates failed Batch jobs, CloudWatch alarms, ECS services and EC2 instances from logs and metrics, finds the cause with evidence, and proposes a fix that waits for your approval.",
       "publisher": "vaultdbai",
       "repo": "github.com/vaultdbai/nandi-dev-pack",
-      "latest_version": "0.5.1",
-      "ref": "v0.5.1",
-      "min_nandi_version": "0.1.0",
+      "latest_version": "0.6.0",
+      "ref": "v0.6.0",
+      "min_nandi_version": "0.3.0",
       "path": "agents/aws-ops-analyst",
       "tags": [
         "official",
@@ -70,8 +70,8 @@
         "min": 0.02,
         "max": 0.4
       },
-      "commit": "b4b17909592052a809a6a4f29911736929a33cd2",
-      "signature": "ed25519:/QkzdLbbWz714FQCzVdimtvGo/4yFSknHNNPrtNSuQlMozzNm2UbIbxZZC63ICxrGdbTQD5fst3ySuY8R/e2Bg=="
+      "commit": "4e5ec415c89bbd245e8f94d9bff567f18be7b232",
+      "signature": "ed25519:0GKjS4873W1W34T4BOd/EdWylUgcxXdYYVnKbG3Gatx8s32Y+r9UoutxCYW15uN7BKeBFV+FCLVHjwkR0ZstAQ=="
     },
     {
       "id": "backup-keeper",
@@ -79,9 +79,9 @@
       "description": "Backs up your chosen folders to your own S3 bucket on Glacier Deep Archive (about $1 per TB a month), as they change and nightly. Sets up the account, bucket and upload-only user with your approval.",
       "publisher": "vaultdbai",
       "repo": "github.com/vaultdbai/nandi-personal-backup",
-      "latest_version": "0.1.1",
-      "ref": "v0.1.1",
-      "min_nandi_version": "0.1.0",
+      "latest_version": "0.2.0",
+      "ref": "v0.2.0",
+      "min_nandi_version": "0.3.0",
       "path": "agents/backup-keeper",
       "tags": [
         "official",
@@ -103,8 +103,8 @@
         "min": 0.01,
         "max": 0.05
       },
-      "commit": "36dfcaffd660d93f8a61e5f4cae652e57c474610",
-      "signature": "ed25519:xItt6hdf2SMoO9WvO2H8x8AdmWKlcPRhpNH4mHUAQuACmSQxJg3ncN5b19ckuotDqIbV3y0j2ufrglA2gvLBBQ=="
+      "commit": "f305f5808422fdba07b29804a2adf8bed5cfdd21",
+      "signature": "ed25519:0+RzwLaWfA8zFUQ1H4sDj1BK09kUzxCLLWYqo+SOU7Zi07F40lb6umA4JAaQVFGQu8NqjhOSlw7YNLWrbjGuBg=="
     },
     {
       "id": "social-manager",
@@ -112,9 +112,9 @@
       "description": "Plans your social media campaigns, writes posts in your voice and fills in LinkedIn and X in a browser you watch. You review each post and press Post yourself.",
       "publisher": "vaultdbai",
       "repo": "github.com/vaultdbai/nandi-social-pack",
-      "latest_version": "0.1.0",
-      "ref": "v0.1.0",
-      "min_nandi_version": "0.1.0",
+      "latest_version": "0.2.0",
+      "ref": "v0.2.0",
+      "min_nandi_version": "0.3.0",
       "path": "agents/social-manager",
       "tags": [
         "official",
@@ -149,8 +149,8 @@
         "min": 0.02,
         "max": 0.3
       },
-      "commit": "c46443c39cdec4266dcad6a7980a82505ff7af40",
-      "signature": "ed25519:zvy8hj3HohyqXSX6T3fEAbedUrwCmcXXYhhbnA9LAvnaadkqMKNEKqIS+OgVal/RC1tC6HwMY2+tsko/HXneDA=="
+      "commit": "05bee31a2942739fbc9ae5908b202851e085379a",
+      "signature": "ed25519:UeqAEpxyNuANrVrxDoqRkJFsYq1/0DpIrqgNSc75ZYURvqeWCxk8Abv7siyZLHfJU+sDmSZbXlKN49e1NqvIBg=="
     }
   ],
   "packs": [
@@ -160,9 +160,9 @@
       "description": "Official agents from Nandi. PR Reviewer reviews pull requests; AWS Ops Analyst investigates failed jobs, alarms, services and instances.",
       "publisher": "vaultdbai",
       "repo": "github.com/vaultdbai/nandi-dev-pack",
-      "latest_version": "0.5.1",
-      "ref": "v0.5.1",
-      "min_nandi_version": "0.1.0",
+      "latest_version": "0.6.0",
+      "ref": "v0.6.0",
+      "min_nandi_version": "0.3.0",
       "tags": [
         "official",
         "free",
@@ -203,8 +203,8 @@
       },
       "icon_url": "https://raw.githubusercontent.com/vaultdbai/nandi-dev-pack/HEAD/icon.svg",
       "readme_url": "https://raw.githubusercontent.com/vaultdbai/nandi-dev-pack/HEAD/README.md",
-      "commit": "b4b17909592052a809a6a4f29911736929a33cd2",
-      "signature": "ed25519:pJQLEsskNSjPq0xfotWrdrjA7nVDRC6vjZuydxt1qVGMK4bo10RL7bmOzoLUjl38wvONorVf6Mx/AUnXdxnyCg=="
+      "commit": "4e5ec415c89bbd245e8f94d9bff567f18be7b232",
+      "signature": "ed25519:fQZ1pto3wNx9g9SCvRXsEyG+c7m2nFDrohWDwKXh4bqWXEX1ezp9FeXReWGNuM6Wavp/wcmH3CYdpXpYIjm7Bg=="
     },
     {
       "id": "personal-backup",
@@ -212,9 +212,9 @@
       "description": "Backs up the folders you choose to your own Amazon S3 bucket on Glacier Deep Archive, as they change and every night. Backup Keeper sets up the AWS side with you.",
       "publisher": "vaultdbai",
       "repo": "github.com/vaultdbai/nandi-personal-backup",
-      "latest_version": "0.1.1",
-      "ref": "v0.1.1",
-      "min_nandi_version": "0.1.0",
+      "latest_version": "0.2.0",
+      "ref": "v0.2.0",
+      "min_nandi_version": "0.3.0",
       "tags": [
         "official",
         "free",
@@ -248,8 +248,8 @@
       },
       "icon_url": "https://raw.githubusercontent.com/vaultdbai/nandi-personal-backup/HEAD/icon.svg",
       "readme_url": "https://raw.githubusercontent.com/vaultdbai/nandi-personal-backup/HEAD/README.md",
-      "commit": "36dfcaffd660d93f8a61e5f4cae652e57c474610",
-      "signature": "ed25519:LXTZHlQmpOplvhdYbNGOzNXcBrVR2N9nc7Jz4qyXKH9NmKD/TvvcwOOs4CrFfZpb2o2xwWMzv19Gtc4HjNoqAA=="
+      "commit": "f305f5808422fdba07b29804a2adf8bed5cfdd21",
+      "signature": "ed25519:LEGAuiTV4e1B+99CdODlxMz2qmNgZu6ouctKN62A0jWW8LMs5bJxuvtLHh4VB9l1/jqg8AlqNsuYtLHBj98gBg=="
     },
     {
       "id": "social-pack",
@@ -257,9 +257,9 @@
       "description": "Social Manager plans your campaigns, writes posts in your voice and fills in LinkedIn and X in a browser you watch. You review and press Post yourself.",
       "publisher": "vaultdbai",
       "repo": "github.com/vaultdbai/nandi-social-pack",
-      "latest_version": "0.1.0",
-      "ref": "v0.1.0",
-      "min_nandi_version": "0.1.0",
+      "latest_version": "0.2.0",
+      "ref": "v0.2.0",
+      "min_nandi_version": "0.3.0",
       "tags": [
         "official",
         "free",
@@ -310,8 +310,8 @@
       },
       "icon_url": "https://raw.githubusercontent.com/vaultdbai/nandi-social-pack/HEAD/icon.svg",
       "readme_url": "https://raw.githubusercontent.com/vaultdbai/nandi-social-pack/HEAD/README.md",
-      "commit": "c46443c39cdec4266dcad6a7980a82505ff7af40",
-      "signature": "ed25519:/4sxD8gPNq209pdgXqVt7ZM1M6KLTWv4nDpNO56PQQnTKxg6j9EbhhN0DaX+Z6Q3d+kz9BPSCDgfAtKvF3/PCA=="
+      "commit": "05bee31a2942739fbc9ae5908b202851e085379a",
+      "signature": "ed25519:ibfdVptHY7yD0QDoF2y1IivxYhQMexDQXKVh5Hteq/Mg+3WjF3179DmX0QTLuLpLwyH7dfvDd+wbe+/89ke7Dg=="
     }
   ],
   "connectors": []

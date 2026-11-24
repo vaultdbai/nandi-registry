@@ -83,7 +83,7 @@ Agent and pack entries are built from the pack folders. Connector entries are no
 - IDs: lowercase letters, digits and hyphens, at most 64 characters. Agent and workflow IDs must be unique across the whole registry, because a user can install everything at once. Connector IDs must be unique among connectors, and equal the file name.
 - `path` is relative inside the repo, with no `..`. `ref` is a tag or branch (normally `v<latest_version>`).
 - `icon_url` and `readme_url` must be `https://` (or relative).
-- `capabilities` must match the agent's `skill.md` exactly: `tools` = `allowed-tools`, `network` = the `network.allow` hosts, `pilots` = the `pilots` IDs, `requires_approval` = `requires_approval`. Nandi shows these to the user before install and enforces the `skill.md` values at run time. An entry that understates them is rejected in review.
+- `capabilities` must match the agent's `agent.md` exactly: `tools` = `allowed-tools`, `network` = the `network.allow` hosts, `pilots` = the `pilots` IDs, `requires_approval` = `requires_approval`. Nandi shows these to the user before install and enforces the `agent.md` values at run time. An entry that understates them is rejected in review.
 - Connectors from the public registry always run in a container. An entry with `placement: host` is refused. Add host connectors by hand or from a company registry.
 - A connector's `run.version` is one exact release. Ranges (`^`, `~`, `>`, `<`, `*`, `x`), `latest` and tags are refused.
 - A connector's container reaches only its `hosts`, through the egress proxy.
@@ -93,7 +93,7 @@ Agent and pack entries are built from the pack folders. Connector entries are no
 
 ## Submitting an agent or pack
 
-1. **Publish your source repo.** It must be public and contain, for a single agent, a folder with `skill.md` (plus optional `instructions.md`, `README.md`, `workflows/*.yaml`); for a pack, `.nandi/manifest.yaml`, `agents/<id>/…`, `workflows/*.yaml` and optional `policies/<id>.md` (policies that apply only to the pack's own agents, `applies_to: [agent:<id>]`). Add a `LICENSE`. Tag the release: `git tag -a v1.0.0 -m v1.0.0 && git push --tags`.
+1. **Publish your source repo.** It must be public and contain, for a single agent, a folder with `agent.md` (plus optional `instructions.md`, `README.md`, `workflows/*.yaml`); for a pack, `.nandi/manifest.yaml`, `agents/<id>/…`, `workflows/*.yaml` and optional `policies/<id>.md` (policies that apply only to the pack's own agents, `applies_to: [agent:<id>]`). Add a `LICENSE`. Tag the release: `git tag -a v1.0.0 -m v1.0.0 && git push --tags`.
 2. **Fork this repository** and add:
    - `agents/<id>.json` for each agent, and/or `packs/<id>.json`
    - the same entries in `index.json` (in the `agents` / `packs` arrays)
@@ -107,7 +107,7 @@ Agent and pack entries are built from the pack folders. Connector entries are no
    - IDs don't collide with existing entries
 4. **To release an update,** tag a new version in your repo and open a PR bumping `latest_version` and `ref` (and anything else that changed). Nandi never updates installs automatically. Users see the update and apply it themselves.
 
-The vaultdbai packs are built from one content folder with `tools/build_index.py`, which regenerates `index.json` and the derived fields from the packs' `skill.md` files so the registry can't drift from the content. You're welcome to use the same approach for your own entries.
+The vaultdbai packs are built from one content folder with `tools/build_index.py`, which regenerates `index.json` and the derived fields from the packs' `agent.md` files so the registry can't drift from the content. You're welcome to use the same approach for your own entries.
 
 ## Submitting a connector
 
