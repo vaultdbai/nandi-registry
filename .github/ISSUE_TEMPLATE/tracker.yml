@@ -1,0 +1,34 @@
+name: Tracker list
+description: A site that should be on the tracker list, or one that shouldn't.
+title: 'Tracker: '
+labels: ['trackers']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nandi's browser refuses the sites on `trackers.json` without asking. Nandi fills in only the site and its version. Please don't add page addresses, account names or anything private.
+  - type: dropdown
+    id: report
+    attributes:
+      label: What should change
+      options:
+        - Add it to the list
+        - Take it off the list
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Site
+      description: The host name only, like ads.example.com.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Nandi version
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Optional. What the site does, or what broke without it.

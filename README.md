@@ -10,6 +10,7 @@ agents/<agent-id>.json         one full agent entry
 packs/<pack-id>.json           one full pack entry
 connectors/<connector-id>.json one full connector entry
 publishers/<handle>.json       one publisher (GitHub handle, signing key once signing ships)
+trackers.json                  the tracker list the app's browser refuses, signed (see "The tracker list")
 ```
 
 ### Agent entry
@@ -132,6 +133,30 @@ Anyone can publish a connector. Each one is reviewed by pull request.
 | No clash                 | The ID is not used by another connector                                                        |
 
 To release an update, tag and sign a new version, then open a PR that changes `latest_version`, `ref`, `commit`, `signature` and anything else that changed.
+
+## The tracker list
+
+`trackers.json` is the list of sites that only track people. The Nandi app's browser refuses them without asking. The app ships a copy and takes a newer one from here only when it is signed with the first-party publisher key the app ships. A missing or bad signature, a changed domain, an empty list or one over 100,000 domains is refused, and the app keeps the list it has.
+
+```json
+{
+  "format": 1,
+  "version": "2026.11.28",
+  "date": "2026-11-28",
+  "sources": [{ "name": "...", "url": "https://pgl.yoyo.org/adservers/" }],
+  "digest": "<first 40 hex digits of the SHA-256 of the domains, one per line>",
+  "signature": "ed25519:<base64>",
+  "domains": ["101com.com", "..."]
+}
+```
+
+The source is Peter Lowe's ad and tracking server list (https://pgl.yoyo.org/adservers/), used with his permission (2026-11-28). It includes malicious command-and-control domains from Domain Intelligence (https://domainintelligence.uk/).
+
+- **Reports:** "Report as tracker" and "Not a tracker?" in the app open an issue from `.github/ISSUE_TEMPLATE/tracker.yml`, with only the site and the Nandi version filled in.
+- **Updates:** the `Tracker list` workflow (`.github/workflows/trackers.yml`) fetches the source every Monday and opens a pull request when it changed. It never signs.
+- **By hand:** `python tools/build_trackers.py` (or `--from <file>`), then `python tools/build_trackers.py --check`.
+- **Signing (the owner):** `python tools/build_trackers.py --sign-command` prints the command, `nandi sign --kind trackers --id trackers --release <version> --commit <digest> --key keyring:publisher`. Paste the printed `signature` into `trackers.json`. Review the added and removed domains first: a wrong entry breaks pages for everyone.
+- The workflow needs the repo setting "Allow GitHub Actions to create and approve pull requests".
 
 ## Community and private registries
 

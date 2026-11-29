@@ -13,6 +13,7 @@ Inside the Nandi workspace, the workspace `AGENTS.md` adds the general standards
 - **Keep `index.json` in step** with `agents/`, `packs/` and `connectors/`. Pin each pack by its `ref` (normally `v<latest_version>`).
 - **Sign the pack and every agent entry.** An unsigned agent entry fails the app's starter pack install.
 - **Sign every connector entry** (`nandi sign --kind connector ...`). Connector entries are the publisher's: `tools/build_index.py` checks them and lists them, and never rewrites them.
+- **The tracker list (`trackers.json`) is built by `tools/build_trackers.py`, never by hand, and signed only by the owner** (`nandi sign --kind trackers ...`). The workflow opens a PR and never signs. See "The tracker list" in `README.md`.
 - **Host-run connectors are refused.** Public connectors always run in a container. `--check` fails on `placement: host`.
 - **Match each file's stored line ending.** `tools/build_index.py` writes CRLF on Windows; check `git diff` before committing and keep the ending the file already has.
 - **Build releases with only published packs next to the registry.** `tools/build_index.py` indexes every sibling folder that has `.nandi/manifest.yaml`, so an unpublished pack cloned beside it leaks into `index.json`.
@@ -23,7 +24,8 @@ Inside the Nandi workspace, the workspace `AGENTS.md` adds the general standards
 ```bash
 python tools/build_index.py --check   # validate, and fail if the index is out of date
 python tools/build_index.py           # regenerate the derived fields
-python -m unittest discover -s tools  # the build script's tests
+python tools/build_trackers.py --check   # validate trackers.json
+python -m unittest discover -s tools  # the build scripts' tests
 ```
 
 ## Licence

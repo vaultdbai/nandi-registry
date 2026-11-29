@@ -1,0 +1,62 @@
+# Weekly: fetch the tracker list's source and open a pull request when it
+# changed. It never signs: the owner reviews, signs with the publisher key
+# and adds the signature before merging (README.md, "The tracker list").
+name: Tracker list
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: trackers
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the build script
+        run: python -m unittest discover -s tools -p "test_build_trackers.py"
+      - name: Build trackers.json from the source
+        run: python tools/build_trackers.py
+      - name: Open a pull request when the list changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- trackers.json; then
+            echo "The list hasn't changed"
+            exit 0
+          fi
+          version=$(python -c "import json; print(json.load(open('trackers.json'))['version'])")
+          branch="trackers/$version"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "A pull request for $version is already open"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add trackers.json
+          git commit -m "chore(trackers): tracker list $version, unsigned"
+          git push origin "$branch"
+          sign=$(python tools/build_trackers.py --sign-command)
+          gh pr create --base main --head "$branch" \
+            --title "chore(trackers): tracker list $version" \
+            --body "The source list changed. This list is **unsigned**: the app keeps the list it has until it is signed.
+
+          Review the added and removed domains, then sign on the owner's machine:
+
+          \`\`\`
+          $sign
+          \`\`\`
+
+          Paste the printed \`signature\` into \`trackers.json\`, push to this branch and merge."
