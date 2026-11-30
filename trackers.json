@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "version": "2026.11.28",
-  "date": "2026-11-28",
+  "version": "2026.11.30",
+  "date": "2026-11-30",
   "sources": [
     {
       "name": "Peter Lowe's ad and tracking server list",
@@ -14,7 +14,7 @@
       "note": "Malicious command-and-control domains."
     }
   ],
-  "digest": "9b6f5e01fbb4e81246051224890be142464b9b08",
+  "digest": "ee83c8ccdbf56197e7316668004ec4fa5aa1f80a",
   "signature": "",
   "domains": [
     "101com.com",
@@ -875,6 +875,7 @@
     "analytics.algoepico.net",
     "analytics.bitrix.info",
     "analytics.cloudron.io",
+    "analytics.csasecurityapp.com",
     "analytics.ext.go-tellm.com",
     "analytics.google.com",
     "analytics.htmedia.in",
